@@ -17,11 +17,13 @@ void Board::printBitboard() const {
 		for (int file = 0; file < 8; ++file) {
 			uint64_t mask = 1ULL << (rank * 8 + file);
 			char symbol = '.';
-			
-			for (int colorIndex = 0; colorIndex < 2; colorIndex++) {
+			bool found = false;
+
+			for (int colorIndex = 0; colorIndex < 2 && !found; colorIndex++) {
 				for (int pieceIndex = 0; pieceIndex < 6; pieceIndex++) {
 					if (bitboards[colorIndex][pieceIndex] & mask) {
 						symbol = letters[colorIndex][pieceIndex];
+						found = true;
 						break;
 					}
 				}
