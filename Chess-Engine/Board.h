@@ -6,6 +6,7 @@ class Board {
 
 private:
 	uint64_t bitboards[2][6] = {};
+	Color sideToMove = WHITE;
 public:
 	Board() = default;
 	uint64_t getBitboard(Color color, PieceType pieceType) const;

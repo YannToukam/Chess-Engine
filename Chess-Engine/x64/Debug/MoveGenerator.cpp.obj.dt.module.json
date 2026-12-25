@@ -3,7 +3,7 @@
     "revision": 0,
     "rules": [
         {
-            "primary-output": "x64\\Debug\\MoveGenerator.obj",
+            "primary-output": "x64\\Debug\\MoveGenerator.cpp.obj.dt.obj",
             "outputs": [
                 "x64\\Debug\\MoveGenerator.cpp.obj.dt.module.json",
                 "x64\\Debug\\MoveGenerator.cpp.obj.dt.d.json"

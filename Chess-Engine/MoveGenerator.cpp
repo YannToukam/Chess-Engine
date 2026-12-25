@@ -2,6 +2,8 @@
 #include "Board.h"
 #include "types.h"
 #include "MoveGenerator.h"
+#include <vector>
+
 
 
 uint64_t MoveGenerator::rayGenerator(const Direction direction, const uint64_t pieceBit, const uint64_t friendOccupied, const uint64_t enemyOccupied) const {
@@ -64,6 +66,11 @@ uint64_t MoveGenerator::rayDirection(Direction direction, uint64_t previousStep)
 		return ((previousStep & notAFile) >> 9);
 	}
 	return 0; // should never reach here
+}
+
+void MoveGenerator::addMoves(int origin, uint64_t destinations, std::vector<Move>& moves) const {
+	Move newMove = Move(origin, destinations);
+	moves.push_back(newMove);
 }
 
 uint64_t MoveGenerator::diagonalStep(const Board& board, Color color, PieceType pieceType) const {

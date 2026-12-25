@@ -1,19 +1,18 @@
 #pragma once
 #include <cstdint>
 #include "types.h"
+#include "Move.h"
+#include <vector>
 
 class MoveGenerator {
 
 private:
-	struct {
-		uint64_t origin;
-		uint64_t destination;
-	} Move;
 	static constexpr uint64_t notHFile = 0x7f7f7f7f7f7f7f7f;
 	static constexpr uint64_t notAFile = 0xfefefefefefefefe;
 	uint64_t rayGenerator(const Direction direction, const uint64_t pieceBit, const uint64_t friendOccupied, const uint64_t enemyOccupied) const;
 	uint64_t allRayMoves(const Board& board, const Color color, const PieceType pieceType, const Direction* directionVector, const size_t numDirections) const;
 	uint64_t rayDirection(Direction direction, uint64_t previousStep) const;
+	void addMoves(int origin, uint64_t destinations, std::vector<Move>& moves) const;
 
 public:
 	MoveGenerator() = default;
