@@ -11,11 +11,12 @@ using namespace std;
 int main()
 {
 	Board board = Board();
-	board.setBitboard(Color::WHITE, PieceType::PAWN, 0x000000000000FF00);
-	board.setBitboard(Color::BLACK, PieceType::PAWN, 0x00FF000000000000);
+	board.setStartingPositions();
 
 	MoveGenerator moveGen = MoveGenerator();
-	moveGen.singlePushPawn(board, Color::WHITE);
+	//uint64_t pushes = moveGen.singlePushPawn(board, Color::WHITE);
+
+	board.printBitboard();
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu

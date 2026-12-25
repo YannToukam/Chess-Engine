@@ -17,6 +17,8 @@ private:
 
 public:
 	MoveGenerator() = default;
+	uint64_t getKingMoves(const Board& board, Color color) const;
+	uint64_t getQueenMoves(const Board& board, Color color) const;
 	uint64_t getBishopMoves(const Board& board, Color color) const;
 	uint64_t getRookMoves(const Board& board, Color color) const;
 	uint64_t singlePushPawn(const Board& board, Color color) const;

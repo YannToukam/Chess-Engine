@@ -130,7 +130,6 @@
     <ClCompile Include="Board.cpp" />
     <ClCompile Include="Chess-Engine.cpp" />
     <ClCompile Include="MoveGenerator.cpp" />
-    <ClCompile Include="Piece.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Board.h" />
