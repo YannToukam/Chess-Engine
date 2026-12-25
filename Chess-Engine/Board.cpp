@@ -52,19 +52,19 @@ void Board::setStartingPositions() {
 	bitboards[Color::WHITE][ROOK] = 0x81ULL;
 	bitboards[Color::BLACK][ROOK] = bitboards[Color::WHITE][ROOK] << 56;
 
-	bitboards[Color::WHITE][KNIGHT] = 0x42;
+	bitboards[Color::WHITE][KNIGHT] = 0x42ULL;
 	bitboards[Color::BLACK][KNIGHT] = bitboards[Color::WHITE][KNIGHT] << 56;
 
-	bitboards[Color::WHITE][BISHOP] = 0x24;
+	bitboards[Color::WHITE][BISHOP] = 0x24ULL;
 	bitboards[Color::BLACK][BISHOP] = bitboards[Color::WHITE][BISHOP] << 56;
 
-	bitboards[Color::WHITE][QUEEN] = 0x8;
+	bitboards[Color::WHITE][QUEEN] = 0x8ULL;
 	bitboards[Color::BLACK][QUEEN] = bitboards[Color::WHITE][QUEEN] << 56;
 
-	bitboards[Color::WHITE][KING] = 0x10;
+	bitboards[Color::WHITE][KING] = 0x10ULL;
 	bitboards[Color::BLACK][KING] = bitboards[Color::WHITE][KING] << 56;
 
-	bitboards[Color::WHITE][PAWN] = 0xFF00;
+	bitboards[Color::WHITE][PAWN] = 0xFF00ULL;
 	bitboards[Color::BLACK][PAWN] = bitboards[Color::WHITE][PAWN] << 40;
 
 }
