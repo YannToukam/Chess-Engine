@@ -2,12 +2,20 @@
 //
 
 #include <iostream>
+#include "types.h"
+#include "Board.h"
+#include "MoveGenerator.h"
 
 using namespace std;
 
 int main()
 {
-    cout << "Hello World!\n";
+	Board board = Board();
+	board.setBitboard(Color::WHITE, PieceType::PAWN, 0x000000000000FF00);
+	board.setBitboard(Color::BLACK, PieceType::PAWN, 0x00FF000000000000);
+
+	MoveGenerator moveGen = MoveGenerator();
+	moveGen.singlePushPawn(board, Color::WHITE);
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu

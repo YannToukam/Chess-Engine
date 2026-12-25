@@ -1,0 +1,27 @@
+#pragma once
+#include <cstdint>
+#include "types.h"
+
+class MoveGenerator {
+
+private:
+	struct {
+		uint64_t origin;
+		uint64_t destination;
+	} Move;
+	static constexpr uint64_t notHFile = 0x7f7f7f7f7f7f7f7f;
+	static constexpr uint64_t notAFile = 0xfefefefefefefefe;
+	uint64_t rayGenerator(const Direction direction, const uint64_t pieceBit, const uint64_t friendOccupied, const uint64_t enemyOccupied) const;
+	uint64_t allRayMoves(const Board& board, const Color color, const PieceType pieceType, const Direction* directionVector, const size_t numDirections) const;
+	uint64_t rayDirection(Direction direction, uint64_t previousStep) const;
+
+public:
+	MoveGenerator() = default;
+	uint64_t getBishopMoves(const Board& board, Color color) const;
+	uint64_t getRookMoves(const Board& board, Color color) const;
+	uint64_t singlePushPawn(const Board& board, Color color) const;
+	uint64_t diagonalStep(const Board& board, Color color, PieceType pieceType) const;
+	uint64_t straightStep(const Board& board, Color color, PieceType pieceType) const;
+
+
+};
