@@ -10,12 +10,15 @@ using namespace std;
 int main()
 {
 	Board board = Board();
-	board.setStartingPositions();
+	board.setBitboard(WHITE, QUEEN, 1ULL << 27);
+	
 
 	MoveGenerator moveGen = MoveGenerator();
 	//uint64_t pushes = moveGen.singlePushPawn(board, Color::WHITE);
+	std::vector<Move> moves = moveGen.getPossibleMoves(board, WHITE);
+	std::cout << moves.size() << std::endl;
 
-	board.printBitboard();
+	//board.printBitboard();
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
