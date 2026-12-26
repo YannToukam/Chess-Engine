@@ -2,7 +2,6 @@
 //
 
 #include <iostream>
-#include "types.h"
 #include "Board.h"
 #include "MoveGenerator.h"
 

@@ -1,6 +1,4 @@
 #include <iostream>
-#include <cstdint>
-#include "types.h"
 #include "Board.h"
 
 

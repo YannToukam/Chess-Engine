@@ -4,6 +4,7 @@
         "Source": "c:\\users\\yanny\\source\\repos\\yanntoukam\\chess-engine\\chess-engine\\movegenerator.cpp",
         "ProvidedModule": "",
         "Includes": [
+            "c:\\users\\yanny\\source\\repos\\yanntoukam\\chess-engine\\chess-engine\\movegenerator.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\cstdint",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\yvals_core.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vcruntime.h",
@@ -12,9 +13,8 @@
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vadefs.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\xkeycheck.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\stdint.h",
-            "c:\\users\\yanny\\source\\repos\\yanntoukam\\chess-engine\\chess-engine\\board.h",
             "c:\\users\\yanny\\source\\repos\\yanntoukam\\chess-engine\\chess-engine\\types.h",
-            "c:\\users\\yanny\\source\\repos\\yanntoukam\\chess-engine\\chess-engine\\movegenerator.h",
+            "c:\\users\\yanny\\source\\repos\\yanntoukam\\chess-engine\\chess-engine\\board.h",
             "c:\\users\\yanny\\source\\repos\\yanntoukam\\chess-engine\\chess-engine\\move.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vector",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\__msvc_bit_utils.hpp",
@@ -95,7 +95,8 @@
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\string.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\corecrt_memory.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\tuple",
-            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\xpolymorphic_allocator.h"
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\xpolymorphic_allocator.h",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\bit"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
