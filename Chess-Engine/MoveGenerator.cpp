@@ -63,25 +63,25 @@ uint64_t MoveGenerator::rayDirection(Direction direction, uint64_t previousStep)
 	return 0; // should never reach here
 }
 
-uint64_t MoveGenerator::diagonalStep(const Board& board, Color color, PieceType pieceType) const {
+uint64_t MoveGenerator::diagonalStep(const Board& board, Color color, uint64_t piecePosition) const {
 	
-	uint64_t diagTopRight = (board.getBitboard(color, pieceType) & notHFile) << 9;
-	uint64_t diagTopLeft = (board.getBitboard(color, pieceType) & notAFile) << 7;
+	uint64_t diagTopRight = (piecePosition & notHFile) << 9;
+	uint64_t diagTopLeft = (piecePosition & notAFile) << 7;
 
-	uint64_t diagBottomRight = (board.getBitboard(color, pieceType) & notHFile) >> 7;
-	uint64_t diagBottomLeft = (board.getBitboard(color, pieceType) & notAFile) >> 9;
+	uint64_t diagBottomRight = (piecePosition & notHFile) >> 7;
+	uint64_t diagBottomLeft = (piecePosition & notAFile) >> 9;
 
 	uint64_t sameColorPieces = board.sameColorOccupied(color);
 	 
 	return (diagTopLeft | diagTopRight | diagBottomLeft | diagBottomRight) & ~sameColorPieces;
 }
 
-uint64_t MoveGenerator::straightStep(const Board& board, Color color, PieceType pieceType) const {
-	uint64_t forward	= board.getBitboard(color, pieceType) << 8;
-	uint64_t backward	= board.getBitboard(color, pieceType) >> 8;
+uint64_t MoveGenerator::straightStep(const Board& board, Color color, uint64_t piecePosition) const {
+	uint64_t forward = piecePosition << 8;
+	uint64_t backward = piecePosition >> 8;
 
-	uint64_t right		= (board.getBitboard(color, pieceType) & notHFile) << 1;
-	uint64_t left		= (board.getBitboard(color, pieceType) & notAFile) >> 1;
+	uint64_t right		= (piecePosition & notHFile) << 1;
+	uint64_t left		= (piecePosition & notAFile) >> 1;
 
 	uint64_t sameColorPieces = board.sameColorOccupied(color);
 
@@ -89,11 +89,16 @@ uint64_t MoveGenerator::straightStep(const Board& board, Color color, PieceType 
 }
 
 uint64_t MoveGenerator::singlePushPawn(const Board& board, Color color, uint64_t piecePosition) const {
-	uint64_t singleStep = (color == Color::WHITE) ? (piecePosition << 8) : (piecePosition >> 8);
-	uint64_t doubleStep = (color == Color::WHITE) ? (piecePosition & bRow) << 16 : (piecePosition & gRow) >> 16;
 	uint64_t emptyCells = board.getEmptyCells();
 
-	return (singleStep | doubleStep) & emptyCells;
+	uint64_t singleStep = (color == Color::WHITE) ? (piecePosition << 8) : (piecePosition >> 8);
+	uint64_t validSingleStep = singleStep & emptyCells;
+
+
+	uint64_t doubleStep = (color == Color::WHITE) ? (validSingleStep & cRow) << 8 : (validSingleStep & fRow) >> 8;
+	uint64_t validDoubleStep = doubleStep & emptyCells;
+
+	return validSingleStep | validDoubleStep;
 }
 
 uint64_t MoveGenerator::diagonalStepPawn(const Board& board, Color color, uint64_t piecePosition) const {
@@ -194,7 +199,7 @@ void MoveGenerator::addKingMoves(const Board& board, Color color, std::vector<Mo
 	
 	uint64_t pieceOrigin = king & (~king + 1);
 	int pieceBoardNumber = std::countr_zero(pieceOrigin);
-	uint64_t destinations = getKingMoves(board, color);
+	uint64_t destinations = getKingMoves(board, color, pieceOrigin);
 	addMoves(pieceBoardNumber, destinations, moves, KING);
 	
 }
@@ -225,7 +230,31 @@ void MoveGenerator::addKnightMoves(const Board& board, Color color, std::vector<
 
 }
 
+bool MoveGenerator::isSquareAttacked(const Board& board, int square, Color attackerColor) const {
+	uint64_t victimSquare = 1ULL << square;
+	Color victimColor = (attackerColor == WHITE) ? BLACK : WHITE;
 
+	uint64_t reachableRook = getRookMoves(board, victimColor, victimSquare);
+	if (reachableRook & board.getBitboard(attackerColor, ROOK)) return true;
+
+	uint64_t reachableKnight = getKnightMoves(board, victimColor, victimSquare);
+	if (reachableKnight & board.getBitboard(attackerColor, KNIGHT)) return true;
+
+	uint64_t reachableBishop = getBishopMoves(board, victimColor, victimSquare);
+	if (reachableBishop & board.getBitboard(attackerColor, BISHOP)) return true;
+
+	uint64_t reachableQueen = getQueenMoves(board, victimColor, victimSquare);
+	if (reachableQueen & board.getBitboard(attackerColor, QUEEN)) return true;
+
+	uint64_t reachableKing = getKingMoves(board, victimColor, victimSquare);
+	if (reachableKing & board.getBitboard(attackerColor, KING)) return true;
+
+	uint64_t reachablePawn = getPawnMoves(board, victimColor, victimSquare);
+	if (reachablePawn & board.getBitboard(attackerColor, PAWN)) return true;
+
+	return false;
+
+}
 
 
 uint64_t MoveGenerator::getKnightMoves(const Board& board, Color color, uint64_t piecePosition) const {
@@ -248,7 +277,7 @@ uint64_t MoveGenerator::getQueenMoves(const Board& board, Color color, uint64_t 
 	return allRayMoves(board, color, PieceType::QUEEN, allDirectionsVector, 8, piecePosition);
 }
 
-uint64_t MoveGenerator::getKingMoves(const Board& board, Color color) const {
-	return diagonalStep(board, color, PieceType::KING) | straightStep(board, color, PieceType::KING);
+uint64_t MoveGenerator::getKingMoves(const Board& board, Color color, uint64_t piecePosition) const {
+	return diagonalStep(board, color, piecePosition) | straightStep(board, color, piecePosition);
 }
 

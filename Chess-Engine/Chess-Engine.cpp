@@ -12,15 +12,19 @@ using namespace std;
 int main()
 {
 	Board board = Board();
-	board.setStartingPositions();
+	//board.setStartingPositions();
+	board.setBitboard(WHITE, KING, 1ULL << 4);
+	board.setBitboard(BLACK, KING, 1ULL << 14);
 
 
 	MoveGenerator moveGen = MoveGenerator();
 	//uint64_t pushes = moveGen.singlePushPawn(board, Color::WHITE);
 	//std::vector<Move> moves = moveGen.getPossibleMoves(board, WHITE);
-	board.makeMove(Move{ 12, 28, PAWN }); // white e2 to e4
-	board.makeMove(Move{ 51, 35, PAWN }); // black d7 to d5
+	//board.makeMove(Move{ 12, 28, PAWN }); // white e2 to e4
+	//board.makeMove(Move{ 51, 35, PAWN }); // black d7 to d5
 	//board.makeMove(Move{ 28, 35, PAWN }); // white takes on d5
+	bool isAttacked = moveGen.isSquareAttacked(board, 4, BLACK);
+	cout << isAttacked << endl;
 
 	board.printBitboard();
 }

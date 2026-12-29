@@ -25,7 +25,7 @@ private:
 public:
 	MoveGenerator() = default;
 	std::vector<Move> getPossibleMoves(const Board& bitboards, Color color) const;
-	uint64_t getKingMoves(const Board& board, Color color) const;
+	uint64_t getKingMoves(const Board& board, Color color, uint64_t piecePosition) const;
 	uint64_t getQueenMoves(const Board& board, Color color, uint64_t piecePosition) const;
 	uint64_t getKnightMoves(const Board& board, Color color, uint64_t piecePosition) const;
 	uint64_t getBishopMoves(const Board& board, Color color, uint64_t piecePosition) const;
@@ -33,9 +33,9 @@ public:
 	uint64_t getPawnMoves(const Board& board, Color color, uint64_t piecePosition) const;
 	uint64_t singlePushPawn(const Board& board, Color color, uint64_t piecePosition) const;
 	uint64_t diagonalStepPawn(const Board& board, Color color, uint64_t piecePosition) const;
-	uint64_t diagonalStep(const Board& board, Color color, PieceType pieceType) const;
-	uint64_t straightStep(const Board& board, Color color, PieceType pieceType) const;
-	bool isSquareAttacked(const Board& board, int square, Color byColor) const;
+	uint64_t diagonalStep(const Board& board, Color color, uint64_t piecePosition) const;
+	uint64_t straightStep(const Board& board, Color color, uint64_t piecePosition) const;
+	bool isSquareAttacked(const Board& board, int square, Color attackerColor) const;
 
 
 };
