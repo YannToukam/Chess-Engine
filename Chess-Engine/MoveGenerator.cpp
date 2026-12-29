@@ -64,8 +64,7 @@ uint64_t MoveGenerator::rayDirection(Direction direction, uint64_t previousStep)
 }
 
 uint64_t MoveGenerator::diagonalStep(const Board& board, Color color, PieceType pieceType) const {
-		
-
+	
 	uint64_t diagTopRight = (board.getBitboard(color, pieceType) & notHFile) << 9;
 	uint64_t diagTopLeft = (board.getBitboard(color, pieceType) & notAFile) << 7;
 
@@ -74,8 +73,7 @@ uint64_t MoveGenerator::diagonalStep(const Board& board, Color color, PieceType 
 
 	uint64_t sameColorPieces = board.sameColorOccupied(color);
 	 
-
-	return (diagTopLeft & ~sameColorPieces) | (diagTopRight & ~sameColorPieces) | (diagBottomLeft & ~sameColorPieces) | (diagBottomRight & ~sameColorPieces);
+	return (diagTopLeft | diagTopRight | diagBottomLeft | diagBottomRight) & ~sameColorPieces;
 }
 
 uint64_t MoveGenerator::straightStep(const Board& board, Color color, PieceType pieceType) const {
@@ -87,14 +85,15 @@ uint64_t MoveGenerator::straightStep(const Board& board, Color color, PieceType 
 
 	uint64_t sameColorPieces = board.sameColorOccupied(color);
 
-	return (forward & ~sameColorPieces) | (backward & ~sameColorPieces) | (right & ~sameColorPieces) | (left & ~sameColorPieces);
+	return (forward | backward | right | left) & ~sameColorPieces;
 }
 
 uint64_t MoveGenerator::singlePushPawn(const Board& board, Color color, uint64_t piecePosition) const {
 	uint64_t singleStep = (color == Color::WHITE) ? (piecePosition << 8) : (piecePosition >> 8);
-
+	uint64_t doubleStep = (color == Color::WHITE) ? (piecePosition & bRow) << 16 : (piecePosition & gRow) >> 16;
 	uint64_t emptyCells = board.getEmptyCells();
-	return (singleStep & emptyCells);
+
+	return (singleStep | doubleStep) & emptyCells;
 }
 
 uint64_t MoveGenerator::diagonalStepPawn(const Board& board, Color color, uint64_t piecePosition) const {
@@ -103,12 +102,32 @@ uint64_t MoveGenerator::diagonalStepPawn(const Board& board, Color color, uint64
 	uint64_t diagBottomRight = (piecePosition & notHFile) >> 7;
 	uint64_t diagBottomLeft = (piecePosition & notAFile) >> 9;
 	uint64_t enemyOccupied = board.differentColorOccupied(color);
+
 	if (color == Color::WHITE) {
-		return (diagTopLeft & enemyOccupied) | (diagTopRight & enemyOccupied);
+		return (diagTopLeft | diagTopRight) & enemyOccupied;
 	}
 	else {
-		return (diagBottomLeft & enemyOccupied) | (diagBottomRight & enemyOccupied);
+		return (diagBottomLeft | diagBottomRight) & enemyOccupied;
 	}
+}
+
+uint64_t MoveGenerator::calculateKnightMoves(const Board& board, Color color, uint64_t piecePosition) const {
+
+	uint64_t NNE = (piecePosition & notHFile) << 17;
+	uint64_t NNO = (piecePosition & notAFile) << 15;
+
+	uint64_t NE = (piecePosition & notGHFile) << 10;
+	uint64_t NO = (piecePosition & notABFile) << 6;
+
+	uint64_t SE = (piecePosition & notGHFile) >> 6;
+	uint64_t SO = (piecePosition & notABFile) >> 10;
+
+	uint64_t SSE = (piecePosition & notHFile) >> 15;
+	uint64_t SSO = (piecePosition & notAFile) >> 17;
+
+	uint64_t sameColorPieces = board.sameColorOccupied(color);
+
+	return (NNE | NNO | NE | NO | SE | SO | SSE | SSO) & ~sameColorPieces;
 }
 
 std::vector<Move> MoveGenerator::getPossibleMoves(const Board& board, Color color) const {
@@ -116,19 +135,20 @@ std::vector<Move> MoveGenerator::getPossibleMoves(const Board& board, Color colo
 
 	addRookMoves(board, color, moves);
 	addBishopMoves(board, color, moves);
+	addKnightMoves(board, color, moves);
+	addPawnMoves(board, color, moves);
 	addQueenMoves(board, color, moves);
 	addKingMoves(board, color, moves);
 
 	return moves;
-
 }
 
-void MoveGenerator::addMoves(int origin, uint64_t destinations, std::vector<Move>& moves) const {
+void MoveGenerator::addMoves(int origin, uint64_t destinations, std::vector<Move>& moves, PieceType pieceType) const {
 	while (destinations != 0) {
 		uint64_t destinationBit = destinations & (~destinations + 1);
-		//convert the bitboard of the destination into a position in the chess board
+		//convert the bitboard of the destination into a cell position in the chess board
 		int to = std::countr_zero(destinationBit);
-		moves.push_back(Move{ origin, to });
+		moves.push_back(Move{ origin, to, pieceType });
 		destinations &= destinations - 1;
 	}
 }
@@ -140,7 +160,7 @@ void MoveGenerator::addRookMoves(const Board& board, Color color, std::vector<Mo
 		uint64_t pieceOrigin = rooks & (~rooks + 1);
 		int pieceBoardNumber = std::countr_zero(pieceOrigin);
 		uint64_t destinations = getRookMoves(board, color, pieceOrigin);
-		addMoves(pieceBoardNumber, destinations, moves);
+		addMoves(pieceBoardNumber, destinations, moves, ROOK);
 		rooks &= rooks - 1;
 	}
 }
@@ -152,7 +172,7 @@ void MoveGenerator::addBishopMoves(const Board& board, Color color, std::vector<
 		uint64_t pieceOrigin = bishops & (~bishops + 1);
 		int pieceBoardNumber = std::countr_zero(pieceOrigin);
 		uint64_t destinations = getBishopMoves(board, color, pieceOrigin);
-		addMoves(pieceBoardNumber, destinations, moves);
+		addMoves(pieceBoardNumber, destinations, moves, BISHOP);
 		bishops &= bishops - 1;
 	}
 }
@@ -164,7 +184,7 @@ void MoveGenerator::addQueenMoves(const Board& board, Color color, std::vector<M
 		uint64_t pieceOrigin = queen & (~queen + 1);
 		int pieceBoardNumber = std::countr_zero(pieceOrigin);
 		uint64_t destinations = getQueenMoves(board, color, pieceOrigin);
-		addMoves(pieceBoardNumber, destinations, moves);
+		addMoves(pieceBoardNumber, destinations, moves, QUEEN);
 		queen &= queen - 1;
 	}
 }
@@ -175,7 +195,7 @@ void MoveGenerator::addKingMoves(const Board& board, Color color, std::vector<Mo
 	uint64_t pieceOrigin = king & (~king + 1);
 	int pieceBoardNumber = std::countr_zero(pieceOrigin);
 	uint64_t destinations = getKingMoves(board, color);
-	addMoves(pieceBoardNumber, destinations, moves);
+	addMoves(pieceBoardNumber, destinations, moves, KING);
 	
 }
 
@@ -187,12 +207,30 @@ void MoveGenerator::addPawnMoves(const Board& board, Color color, std::vector<Mo
 		uint64_t pieceOrigin = pawns & (~pawns + 1);
 		int pieceBoardNumber = std::countr_zero(pieceOrigin);
 		uint64_t destinations = getPawnMoves(board, color, pieceOrigin);
-		addMoves(pieceBoardNumber, destinations, moves);
+		addMoves(pieceBoardNumber, destinations, moves, PAWN);
 		pawns &= pawns - 1;
+	}
+}
+
+void MoveGenerator::addKnightMoves(const Board& board, Color color, std::vector<Move>& moves) const {
+	uint64_t knights = board.getBitboard(color, KNIGHT);
+
+	while (knights != 0) {
+		uint64_t pieceOrigin = knights & (~knights + 1);
+		int pieceBoardNumber = std::countr_zero(pieceOrigin);
+		uint64_t destinations = getKnightMoves(board, color, pieceOrigin);
+		addMoves(pieceBoardNumber, destinations, moves, KNIGHT);
+		knights &= knights - 1;
 	}
 
 }
 
+
+
+
+uint64_t MoveGenerator::getKnightMoves(const Board& board, Color color, uint64_t piecePosition) const {
+	return calculateKnightMoves(board, color, piecePosition);
+}
 
 uint64_t MoveGenerator::getPawnMoves(const Board& board, Color color, uint64_t piecePosition) const {
 	return singlePushPawn(board, color, piecePosition) | diagonalStepPawn(board, color, piecePosition);

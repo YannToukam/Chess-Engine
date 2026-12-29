@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include "types.h"
+#include "Move.h"
 
 class Board {
 
@@ -14,6 +15,7 @@ public:
 	void printBitboard() const;
 	void printBitboard(uint64_t bitboard) const;
 	void setStartingPositions();
+	void makeMove(Move move);
 	uint64_t getEmptyCells() const;
 	uint64_t getEmptyCells(Color color) const;
 	uint64_t getOccupied() const;

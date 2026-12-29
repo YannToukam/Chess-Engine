@@ -4,21 +4,25 @@
 #include <iostream>
 #include "Board.h"
 #include "MoveGenerator.h"
+#include "Move.h"
+#include "types.h"
 
 using namespace std;
 
 int main()
 {
 	Board board = Board();
-	board.setBitboard(WHITE, QUEEN, 1ULL << 27);
-	
+	board.setStartingPositions();
+
 
 	MoveGenerator moveGen = MoveGenerator();
 	//uint64_t pushes = moveGen.singlePushPawn(board, Color::WHITE);
-	std::vector<Move> moves = moveGen.getPossibleMoves(board, WHITE);
-	std::cout << moves.size() << std::endl;
+	//std::vector<Move> moves = moveGen.getPossibleMoves(board, WHITE);
+	board.makeMove(Move{ 12, 28, PAWN }); // white e2 to e4
+	board.makeMove(Move{ 51, 35, PAWN }); // black d7 to d5
+	//board.makeMove(Move{ 28, 35, PAWN }); // white takes on d5
 
-	//board.printBitboard();
+	board.printBitboard();
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu

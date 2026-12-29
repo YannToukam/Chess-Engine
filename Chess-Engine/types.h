@@ -7,6 +7,10 @@ enum Direction { NORTH, SOUTH, EAST, WEST, NORTHEAST, NORTHWEST, SOUTHEAST, SOUT
 const char letters[2][7] = { "PNBRQK", "pnbrqk" };
 static constexpr uint64_t notHFile = 0x7f7f7f7f7f7f7f7f;
 static constexpr uint64_t notAFile = 0xfefefefefefefefe;
+static constexpr uint64_t notGHFile = 0x3f3f3f3f3f3f3f3f;
+static constexpr uint64_t notABFile = 0xfcfcfcfcfcfcfcfc;
+static constexpr uint64_t gRow = 0x00ff000000000000;
+static constexpr uint64_t bRow = 0xff00;
 constexpr Direction allDirectionsVector[8] = { NORTH, SOUTH, EAST, WEST, NORTHEAST, NORTHWEST, SOUTHEAST, SOUTHWEST };
 constexpr Direction diagonalDirectionsVector[4] = { NORTHEAST, NORTHWEST, SOUTHEAST, SOUTHWEST };
 constexpr Direction straightDirectionsVector[4] = { NORTH, SOUTH, EAST, WEST };

@@ -3,7 +3,9 @@
     "Data": {
         "Source": "c:\\users\\yanny\\source\\repos\\yanntoukam\\chess-engine\\chess-engine\\move.h",
         "ProvidedModule": "",
-        "Includes": [],
+        "Includes": [
+            "c:\\users\\yanny\\source\\repos\\yanntoukam\\chess-engine\\chess-engine\\types.h"
+        ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
     }

@@ -1,6 +1,6 @@
 #include <iostream>
 #include "Board.h"
-
+#include "Move.h"
 
 uint64_t Board::getBitboard(Color color, PieceType pieceType) const {
 	return bitboards[color][pieceType];
@@ -9,6 +9,25 @@ uint64_t Board::getBitboard(Color color, PieceType pieceType) const {
 void Board::setBitboard(Color color, PieceType pieceType, uint64_t bitboard) {
 	bitboards[color][pieceType] = bitboard;
 }
+
+void Board::makeMove(Move move) {
+	uint64_t fromBit = 1ULL << move.origin;
+	uint64_t destinationBit = 1ULL << move.destination;
+
+	uint64_t pieceBitboard = getBitboard(sideToMove, move.pieceType);
+
+	//Clear the piece from its original square
+	pieceBitboard = pieceBitboard & ~fromBit;
+
+	//place the piece at its destination square
+	pieceBitboard = pieceBitboard | destinationBit;
+
+	setBitboard(sideToMove, move.pieceType, pieceBitboard);
+
+	this->sideToMove = (this->sideToMove == Color::WHITE) ? Color::BLACK : Color::WHITE;
+	
+}
+
 
 void Board::printBitboard() const {
 	for (int rank = 7; rank >= 0; --rank) {
