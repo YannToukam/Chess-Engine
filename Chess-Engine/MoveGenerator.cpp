@@ -116,6 +116,23 @@ uint64_t MoveGenerator::diagonalStepPawn(const Board& board, Color color, uint64
 	}
 }
 
+//===============  Perft  ================//
+uint64_t MoveGenerator::perft(const Board& board, int depth) const{
+	if (depth == 0) { return 1; }
+	
+	std::vector legalMoves = getLegalMoves(board, board.getSideToMove());
+	uint64_t total = 0;
+
+	for (Move move: legalMoves) {
+		Board tempBoard = board;
+		tempBoard.makeMove(move);
+		total += perft(tempBoard, depth-1);
+	}
+
+	return total;
+}
+
+
 uint64_t MoveGenerator::calculateKnightMoves(const Board& board, Color color, uint64_t piecePosition) const {
 
 	uint64_t NNE = (piecePosition & notHFile) << 17;

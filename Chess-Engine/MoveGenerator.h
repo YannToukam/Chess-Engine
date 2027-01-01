@@ -38,6 +38,7 @@ public:
 	bool isSquareAttacked(const Board& board, int square, Color attackerColor) const;
 	bool isKingAttacked(const Board& board, Color color) const;
 	std::vector<Move> getLegalMoves(const Board& board, Color color) const;
+	uint64_t perft(const Board& board, int depth) const;
 
 
 };
