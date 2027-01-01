@@ -36,6 +36,8 @@ public:
 	uint64_t diagonalStep(const Board& board, Color color, uint64_t piecePosition) const;
 	uint64_t straightStep(const Board& board, Color color, uint64_t piecePosition) const;
 	bool isSquareAttacked(const Board& board, int square, Color attackerColor) const;
+	bool isKingAttacked(const Board& board, Color color) const;
+	std::vector<Move> getLegalMoves(const Board& board, Color color) const;
 
 
 };

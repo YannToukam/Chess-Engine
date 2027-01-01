@@ -6,6 +6,10 @@ uint64_t Board::getBitboard(Color color, PieceType pieceType) const {
 	return bitboards[color][pieceType];
 }
 
+Color Board::getSideToMove() const{
+	return sideToMove;
+}
+
 void Board::setBitboard(Color color, PieceType pieceType, uint64_t bitboard) {
 	bitboards[color][pieceType] = bitboard;
 }
@@ -15,10 +19,17 @@ void Board::makeMove(Move move) {
 	uint64_t destinationBit = 1ULL << move.destination;
 
 	uint64_t pieceBitboard = getBitboard(sideToMove, move.pieceType);
+	uint64_t destinationBitboard = getBitboard(sideToMove, move.pieceType);
 
 	//Clear the piece from its original square
 	pieceBitboard = pieceBitboard & ~fromBit;
-
+	Color enemyColor = (sideToMove == Color::WHITE) ? Color::BLACK : Color::WHITE;
+	
+	//remove captured pieces
+	for (int pieceIndex = 0; pieceIndex < 6; pieceIndex++) {
+		bitboards[enemyColor][pieceIndex] = bitboards[enemyColor][pieceIndex] & ~destinationBit;
+	}
+				
 	//place the piece at its destination square
 	pieceBitboard = pieceBitboard | destinationBit;
 

@@ -21,5 +21,6 @@ public:
 	uint64_t getOccupied() const;
 	uint64_t sameColorOccupied(Color color) const;
 	uint64_t differentColorOccupied(Color color) const;
+	Color getSideToMove() const;
 
 };

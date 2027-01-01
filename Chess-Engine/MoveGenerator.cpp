@@ -148,6 +148,22 @@ std::vector<Move> MoveGenerator::getPossibleMoves(const Board& board, Color colo
 	return moves;
 }
 
+std::vector<Move> MoveGenerator::getLegalMoves(const Board& board, Color color) const {
+
+	std::vector<Move> legalMoves;
+	std::vector<Move> possibleMoves = getPossibleMoves(board, color);
+
+	for (Move move: possibleMoves) {
+		Board tempBoard = board;
+		tempBoard.makeMove(move);
+
+		if (!isKingAttacked(tempBoard, color)) {
+			legalMoves.push_back(move);
+		}
+	}
+	return legalMoves;
+}
+
 void MoveGenerator::addMoves(int origin, uint64_t destinations, std::vector<Move>& moves, PieceType pieceType) const {
 	while (destinations != 0) {
 		uint64_t destinationBit = destinations & (~destinations + 1);
@@ -254,6 +270,14 @@ bool MoveGenerator::isSquareAttacked(const Board& board, int square, Color attac
 
 	return false;
 
+}
+
+bool MoveGenerator::isKingAttacked(const Board& board, Color color) const{
+	uint64_t kingSquare = board.getBitboard(color, KING);
+	int kingBoardNumber = std::countr_zero(kingSquare);
+	Color attackerColor = (color == WHITE) ? BLACK : WHITE;
+
+	return isSquareAttacked(board, kingBoardNumber, attackerColor);
 }
 
 
