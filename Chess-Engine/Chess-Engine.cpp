@@ -6,18 +6,24 @@
 #include "MoveGenerator.h"
 #include "Move.h"
 #include "types.h"
+#include "Evaluator.h"
 
 using namespace std;
+//Create the search class that will evaluate every position for black and white and keep the best for each one
+// as white, for each move : 
+// 1. I make the white move; 2. I simulate everysingle possible black answers and evaluate them, i keep the one with the highest score
+// same thing for black
 
 int main()
 {
 	Board board = Board();
-	board.setStartingPositions();
-	//board.setBitboard(WHITE, KING, 1ULL << 4);
+	//board.setStartingPositions();
+	board.setBitboard(WHITE, BISHOP, 1ULL << 4);
 	//board.setBitboard(BLACK, ROOK, 1ULL << 12);
 
 
 	MoveGenerator moveGen = MoveGenerator();
+	Evaluator evaluator = Evaluator();
 	//uint64_t pushes = moveGen.singlePushPawn(board, Color::WHITE);
 	std::vector<Move> moves = moveGen.getPossibleMoves(board, WHITE);
 	//board.makeMove(Move{ 13, 21, PAWN }); // white e2 to e4
@@ -28,8 +34,10 @@ int main()
 	//cout << isAttacked << endl;
 	//std::vector<Move> legalMoves = moveGen.getLegalMoves(board, WHITE);
 	//cout << legalMoves.size() << endl;
-	uint64_t total = moveGen.perft(board, 6);
-	cout << total << endl;
+	//uint64_t total = moveGen.perft(board, 6);
+	//cout << total << endl;
+
+	cout << evaluator.evaluate(board);
 
 	//board.printBitboard();
 }

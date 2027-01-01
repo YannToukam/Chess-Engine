@@ -1,5 +1,5 @@
 #include "MoveGenerator.h"
-#include <bit>
+
 
 
 uint64_t MoveGenerator::rayGenerator(const Direction direction, const uint64_t pieceBit, const uint64_t friendOccupied, const uint64_t enemyOccupied) const {
@@ -131,7 +131,7 @@ uint64_t MoveGenerator::perft(const Board& board, int depth) const{
 
 	return total;
 }
-
+//=======================================//
 
 uint64_t MoveGenerator::calculateKnightMoves(const Board& board, Color color, uint64_t piecePosition) const {
 

@@ -129,10 +129,12 @@
   <ItemGroup>
     <ClCompile Include="Board.cpp" />
     <ClCompile Include="Chess-Engine.cpp" />
+    <ClCompile Include="Evaluator.cpp" />
     <ClCompile Include="MoveGenerator.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Board.h" />
+    <ClInclude Include="Evaluator.h" />
     <ClInclude Include="Move.h" />
     <ClInclude Include="MoveGenerator.h" />
     <ClInclude Include="types.h" />

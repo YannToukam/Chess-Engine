@@ -16,3 +16,5 @@ static constexpr uint64_t cRow = 0xff0000;
 constexpr Direction allDirectionsVector[8] = { NORTH, SOUTH, EAST, WEST, NORTHEAST, NORTHWEST, SOUTHEAST, SOUTHWEST };
 constexpr Direction diagonalDirectionsVector[4] = { NORTHEAST, NORTHWEST, SOUTHEAST, SOUTHWEST };
 constexpr Direction straightDirectionsVector[4] = { NORTH, SOUTH, EAST, WEST };
+constexpr PieceType allPieceTypes[6] = { PAWN, KNIGHT, BISHOP, ROOK, QUEEN, KING };
+constexpr int piecePoints[6] = { 100, 320, 330, 500, 900, 0 };

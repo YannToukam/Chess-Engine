@@ -133,7 +133,9 @@
             "c:\\users\\yanny\\source\\repos\\yanntoukam\\chess-engine\\chess-engine\\move.h",
             "c:\\users\\yanny\\source\\repos\\yanntoukam\\chess-engine\\chess-engine\\movegenerator.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\vector",
-            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\__msvc_bit_utils.hpp"
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\__msvc_bit_utils.hpp",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.52.37025\\include\\bit",
+            "c:\\users\\yanny\\source\\repos\\yanntoukam\\chess-engine\\chess-engine\\evaluator.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
